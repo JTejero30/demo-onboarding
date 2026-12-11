@@ -18,7 +18,7 @@ El repositorio puede usar cualquier lenguaje, framework o herramienta. Los nombr
 - **Si dudas de algo, márcalo:** `> **Revisar:** <la duda>`.
 - **Si dos fuentes se contradicen** (dos documentos entre sí, o la documentación y el código), no elijas tú: cita las dos en una línea «Revisar». Para describir cómo funciona algo, guíate por el código y la configuración, no por la documentación.
 - **Extensión máxima:** el documento general no debe pasar de 100 líneas, y cada guía tampoco de 100.
-- **Solo lee.** No ejecutes comandos, no compiles y no cambies código. Solo creas o modificas los ficheros que se indican en el apartado «Resultado» de cada fase.
+- **Solo lee.** No ejecutes comandos, no compiles y no cambies código. Solo creas o modificas los ficheros que se indican en el apartado «Resultado» de cada fase, y solo tú: los subagentes no escriben nada.
 - **No copies secretos:** ni contraseñas (aunque sean de desarrollo), ni tokens, ni URLs internas. Nombra la variable o el fichero donde están, pero no su valor.
 - **Si un área no existe en el repositorio** (por ejemplo, no hay base de datos), no generes su guía y dilo en el resumen final.
 - **Si el repositorio tiene varias aplicaciones o módulos** (un monorepo, o frontend y backend separados), organiza el documento general por aplicación y pon en cada guía las rutas de todas las aplicaciones a las que afecta.
@@ -34,16 +34,43 @@ El repositorio puede usar cualquier lenguaje, framework o herramienta. Los nombr
 
 - **Rutas de las guías por área.** El frontmatter de cada guía lleva en `applyTo` las rutas reales de esa área que hayas encontrado, separadas por comas, por ejemplo `"deploy/**, docker-compose.yml"`. Nunca uses `**` solo, porque la guía se cargaría siempre.
 
+## Cómo organizar el trabajo
+
+Trabaja con subagentes para ir más rápido y mantener limpio tu contexto:
+
+1. **Haz tú la fase 1.** Necesitas la visión general para orientar al resto: qué aplicaciones hay, dónde está cada una y qué carpetas no forman parte del producto.
+2. **Lanza en paralelo cuatro subagentes, uno por cada fase de la 2 a la 5:** datos, infraestructura, pruebas y convenciones de contribución. A cada uno pásale:
+   - Los apartados «Qué buscar» y «Qué averiguar» de su fase, completos. El apartado «Resultado» es solo para ti.
+   - Las reglas de este documento que le afectan: no inventar, citar la fuente de cada dato, marcar dudas y contradicciones, no copiar secretos y solo leer.
+   - Lo que has aprendido en la fase 1 que le sirva: rutas de cada aplicación y carpetas que debe ignorar.
+   - La orden de no crear ni modificar ningún fichero.
+   - Lo que debe devolverte, en 60 líneas como máximo:
+     - Los hallazgos, cada uno con su fuente.
+     - Las rutas reales de su área, para el `applyTo`.
+     - Las dudas y las contradicciones.
+     - Los huecos «Decide el equipo».
+     - **Lo que afecta a otras áreas:** todo lo que haya visto que obliga a tocar o a tener en cuenta ficheros fuera de su área.
+3. **Cruza los resultados.** Lo más valioso suele estar entre dos áreas, y cada subagente solo ve la suya. Busca expresamente, por ejemplo:
+   - Si el entorno con contenedores levanta una base de datos vacía y quién crea las tablas.
+   - Si los tests usan la misma base de datos que el desarrollo.
+   - Si un cambio de puertos, URLs o variables en la infraestructura obliga a cambiar la configuración de la aplicación.
+   - Si el pipeline ejecuta los mismos comandos que dice la documentación.
+
+   Si dos subagentes se contradicen, o un hallazgo importante te parece dudoso, abre tú el fichero fuente y compruébalo antes de escribirlo.
+4. **Escribe tú todos los ficheros,** con una sola voz y enlazados entre sí.
+
+Si no puedes lanzar subagentes, o no en paralelo, haz tú mismo las fases en orden. El resultado tiene que ser el mismo.
+
 ## Cómo contar lo que haces
 
-Al empezar cada fase, escribe **una sola línea** en el chat y nada más:
+Al empezar cada paso, escribe **una sola línea** en el chat y nada más:
 
 1. `Analizando el README y la estructura del proyecto…`
-2. `Analizando la capa de datos…`
-3. `Analizando la infraestructura…`
-4. `Analizando las pruebas y la integración continua…`
-5. `Analizando las convenciones de contribución…`
-6. `Redactando la documentación de onboarding…`
+2. `Lanzando cuatro análisis en paralelo: datos, infraestructura, pruebas y convenciones…`
+3. `Cruzando lo que han encontrado…`
+4. `Redactando la documentación de onboarding…`
+
+Si trabajas sin subagentes, sustituye la línea 2 por una línea al empezar cada fase: `Analizando la capa de datos…`, `Analizando la infraestructura…`, `Analizando las pruebas y la integración continua…` y `Analizando las convenciones de contribución…`.
 
 ## Fase 1: visión general del proyecto
 
@@ -284,6 +311,7 @@ Después crea o actualiza `.vscode/settings.json` para que el generador de mensa
 Responde en el chat solo con esto:
 
 1. Una tabla con cuatro columnas: fichero, área, cuándo se carga y número de líneas.
-2. Las áreas para las que no has generado guía, y por qué.
-3. Los avisos sobre instrucciones de IA que ya existían (`AGENTS.md`, `CLAUDE.md`, reglas de otras herramientas) y sobre `.vscode/settings.json` si está en el `.gitignore`.
-4. **Qué revisar primero:** las tres afirmaciones de las que estés menos seguro, las contradicciones que hayas encontrado y la lista de huecos «Decide el equipo».
+2. Si has trabajado con subagentes o sin ellos.
+3. Las áreas para las que no has generado guía, y por qué.
+4. Los avisos sobre instrucciones de IA que ya existían (`AGENTS.md`, `CLAUDE.md`, reglas de otras herramientas) y sobre `.vscode/settings.json` si está en el `.gitignore`.
+5. **Qué revisar primero:** las tres afirmaciones de las que estés menos seguro, las contradicciones que hayas encontrado y la lista de huecos «Decide el equipo».
