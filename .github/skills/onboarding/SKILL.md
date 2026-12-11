@@ -266,7 +266,7 @@ Este fichero no lleva frontmatter ni `applyTo`, porque un commit no es un ficher
 - **Qué no se sube nunca**
 - **Decide el equipo:** todos los huecos pendientes.
 
-Después crea o actualiza `.vscode/settings.json` para que el generador de mensajes de commit y de descripciones de PR use este fichero. Si `settings.json` ya existe, añade estas claves sin borrar las demás:
+Después crea o actualiza `.vscode/settings.json` para que el generador de mensajes de commit y de descripciones de PR use este fichero. Si `settings.json` ya existe, añade estas claves sin borrar las demás. Si `.vscode/settings.json` aparece en el `.gitignore`, avisa en el resumen final: el ajuste funcionará en este equipo, pero no se compartirá con el resto del equipo al subir los cambios.
 
 ```json
 {
@@ -285,5 +285,5 @@ Responde en el chat solo con esto:
 
 1. Una tabla con cuatro columnas: fichero, área, cuándo se carga y número de líneas.
 2. Las áreas para las que no has generado guía, y por qué.
-3. Los avisos sobre instrucciones de IA que ya existían (`AGENTS.md`, `CLAUDE.md`, reglas de otras herramientas), si los hay.
+3. Los avisos sobre instrucciones de IA que ya existían (`AGENTS.md`, `CLAUDE.md`, reglas de otras herramientas) y sobre `.vscode/settings.json` si está en el `.gitignore`.
 4. **Qué revisar primero:** las tres afirmaciones de las que estés menos seguro, las contradicciones que hayas encontrado y la lista de huecos «Decide el equipo».
