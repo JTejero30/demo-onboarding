@@ -121,6 +121,19 @@ Este fichero se carga en todas las conversaciones y no lleva frontmatter. Seccio
 - **Ficheros generados**
 - **Reglas no evidentes**
 - **Guías por área:** enlace relativo a cada guía generada y cuándo se carga, más el enlace a `.github/commits-y-prs.md`.
+- **Cómo responder en este repositorio:** copia tal cual el bloque siguiente, como última sección del documento.
+
+```markdown
+## Cómo responder en este repositorio
+
+- Usa este documento y las guías de `.github/instructions/` como primera fuente. Si la pregunta es de un área concreta, lee su guía antes que el código. Abre otros ficheros solo si la respuesta no está en la documentación o necesitas confirmar algo.
+- Responde en español y con esta estructura:
+  1. **Respuesta corta:** una o dos frases.
+  2. **Detalle:** los pasos en orden, con los comandos exactos y la carpeta desde la que se ejecuta cada uno, o la explicación que haga falta.
+  3. **Cuidado con:** los riesgos y errores habituales que afecten a la pregunta. Omite este apartado si no hay ninguno.
+  4. **Fuentes:** los documentos y ficheros del repositorio en los que te has basado.
+- Si algo de lo que respondes está marcado como «Revisar» o «Decide el equipo», dilo.
+```
 
 ## Fase 2: datos
 
