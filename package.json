@@ -1,0 +1,18 @@
+{
+  "name": "okc-workspace",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check:stories-enriched": "node 05-scripts/check-stories-enriched.mjs",
+    "check:stories-enriched:r0": "node 05-scripts/check-stories-enriched.mjs --release R0",
+    "check:stories-enriched:r1": "node 05-scripts/check-stories-enriched.mjs --release R1",
+    "check:stories-enriched:r2": "node 05-scripts/check-stories-enriched.mjs --release R2",
+    "test:e2e": "node 05-scripts/free-e2e-ports.mjs && playwright test",
+    "test:e2e:ui": "node 05-scripts/free-e2e-ports.mjs && playwright test --ui",
+    "test:e2e:headed": "node 05-scripts/free-e2e-ports.mjs && playwright test --headed"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.1",
+    "@types/node": "^22.13.10"
+  }
+}
